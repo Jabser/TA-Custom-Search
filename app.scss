@@ -1,215 +1,514 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
-
-// Change default colors here
+/* Change default colors here */
 :root {
-    --bg: #161616;
-    --bg-light: #292929;
-    --green: #52b043;
-    --white: #ffffff;
-    --shadow: rgba(0,0,0,0.15);
-    --grey: #999999;
-    --red: #cf1124;
+    --bg: #151714;
+    --bg-light: #1f221d;
+    --line: #3a3f36;
+    --line-strong: #6b7264;
+    --text: #ecefe6;
+    --muted: #a3a99a;
+    --accent: #c1f800;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 body {
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(40px, 22vh, 260px) clamp(20px, 5vw, 64px) 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
     background-color: var(--bg);
-    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    font-family: "Commissioner", "Trebuchet MS", sans-serif;
+    font-size: 17px;
+    line-height: 24px;
 }
 
-.app {
-    margin-top: 250px;
+body > * {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.text-button {
+    flex: none;
+    min-height: 44px;
+    color: var(--muted);
+}
+
+.text-button:hover {
+    color: var(--accent);
+}
+
+/* The ring from the TA logo: four quarters, one of them lit */
+.ring {
+    fill: none;
+    transform: rotate(180deg);
+}
+
+.ring-base {
+    stroke: var(--line-strong);
+    stroke-dasharray: 84 16;
+    stroke-dashoffset: -8;
+}
+
+.ring-lit {
+    stroke: var(--accent);
+    stroke-dasharray: 84 316;
+    stroke-dashoffset: -8;
+}
+
+/* Header */
+.header h1 {
+    margin: 0;
+    line-height: 0;
+}
+
+.header img {
+    width: 236px;
+    height: 48px;
+    margin-left: -6px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+/* Search */
+.search {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.search-box {
+    height: 96px;
+    padding: 0 10px 0 clamp(24px, 3vw, 40px);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 2px solid var(--line);
+    border-radius: 48px;
+    background-color: var(--bg-light);
+}
+
+.search-box:focus-within {
+    border-color: var(--accent);
+}
+
+.search-box input {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-size: clamp(20px, 2.4vw, 32px);
+    font-weight: 500;
+}
+
+.search-box input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.search-box kbd {
+    flex: none;
+    min-width: 32px;
+    height: 32px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    font: inherit;
+    line-height: 30px;
     text-align: center;
-    
-    .search {
-        .header {
-            margin-bottom: 50px;
-    
-            h1 {
-                color: var(--white);
-            }
-        }
-        form {
-            margin-bottom: 50px;
-    
-            .form-control {
-                padding: 2rem 1rem;
-                font-size: 1.5rem;
-                background-color: var(--bg-light);
-                color: var(--white);
-                text-align: center;
-                box-shadow: none;
-                border-radius: 15px;
-                border-color: transparent;
-                box-shadow: 0 6px 15px 0 var(--shadow);
-                transition: .5s;
-    
-                &:focus {
-                    border-color: var(--green);
-                }
-            }
-        }
-    }
+    color: var(--muted);
+}
 
-    .shortcuts {
-        margin-top: 70px;
+.search-box input:focus ~ kbd {
+    display: none;
+}
 
-        .btn-primary {
-            color: var(--white);
-            background-color: var(--bg-light);
-            box-shadow: 0 6px 15px 0 var(--shadow);
-            border-color: transparent;
-            padding: 2rem 1rem;
-            transition: .5s;
-            border-radius: 15px;
+.search-box button {
+    position: relative;
+    flex: none;
+    width: 72px;
+    height: 72px;
+}
 
-            &:hover {
-                transform: translateY(-5px);
-                border-color: var(--green);
-            }
+.search-box button:focus-visible {
+    border-radius: 50%;
+}
 
-            &:active,
-            &:focus {
-                background-color: var(--bg-light);
-                border-color: transparent;
-            }
-            &:active:focus {
-                box-shadow: none;
-            }
+.search-box .ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 72px;
+    height: 72px;
+    stroke-width: 5;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 
-            i {
-                margin-bottom: 10px;
-            }
-        }
-    }
+.search-box .arrow {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 
-    .game-pass {
-        margin: 150px auto 0 auto;
+.search-box button:hover .arrow {
+    transform: translateX(3px);
+}
 
-        h2 {
-            color: var(--white);
-            margin-bottom: 25px;
-        }
+.search-options {
+    padding: 0 clamp(0px, 3vw, 42px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 40px;
+}
 
-        .card {
-            color: var(--white);
-            background-color: var(--bg-light);
-            box-shadow: 0 6px 15px 0 var(--shadow);
-            border-color: transparent;
-            padding: 2rem;
-            transition: .5s;
-            border-radius: 15px;
-            min-height: 350px;
-            text-decoration: none;
+.sources {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 28px;
+}
 
-            display: flex;
-            align-items: end;
-            justify-content: end;
+.sources label {
+    position: relative;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    cursor: pointer;
+}
 
+.sources label:hover,
+.sources input:checked ~ span {
+    color: var(--text);
+}
 
-            &:hover {
-                transform: translateY(-5px);
-                border-color: var(--green);
-            }
+.sources input:focus-visible ~ span {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
 
-            h4 {
-                margin: 0;
-                padding: 10px 25px;
-                border-radius: 15px;
-                font-size: 15px;
-            }
+.sources .ring {
+    width: 18px;
+    height: 18px;
+    stroke-width: 13;
+}
 
-            &.gp-coming-soon {
-                background-image: url(docs/img/coming-soon.jpg);
-                background-size: cover;
-                background-position: center;
+.sources label:nth-child(2) .ring {
+    transform: rotate(270deg);
+}
 
-                h4 {
-                    background-color: var(--green);
-                }
-            }
+.sources label:nth-child(3) .ring {
+    transform: rotate(360deg);
+}
 
-            &.gp-leaving-soon {
-                background-image: url(docs/img/leaving-soon.jpg);
-                background-size: cover;
-                background-position: center;
+.sources input:not(:checked) ~ .ring .ring-lit {
+    stroke: var(--muted);
+}
 
-                h4 {
-                    background-color: var(--red);
-                }
-            }
-        }
-    }
+.recent,
+.recent-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 20px;
+}
 
-    .disclaimer {
-        width: 80%;
-        margin: 150px auto 0 auto;
-        color: var(--grey);
-        font-size: 70%;
+.recent > span {
+    color: var(--muted);
+}
 
-        a {
-            color: var(--grey);
-            text-decoration: underline;
+.recent-list a {
+    max-width: 200px;
+    line-height: 44px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 
-            &:hover {
-                color: var(--green);
-            }
-        }
+/* Shortcuts */
+.shortcuts {
+    padding: 13px 0;
+    border: solid var(--line);
+    border-width: 1px 0;
+}
 
-        a.disclaimer-github {
-            display: inline-block;
-            margin-top: 20px;
-            margin-bottom: 50px;
-            color: var(--grey);
-            transition: .3s;
+.shortcuts-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
 
-            &:hover {
-                color: var(--white);
-            }
-        }
-    }
+.shortcut-list {
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(24px, 4vw, 56px);
+    overflow-wrap: anywhere;
+}
+
+.shortcut-list > a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.shortcut-list.editing {
+    gap: 12px;
+}
+
+.shortcut-item {
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    background-color: var(--bg-light);
+    font-weight: 500;
+}
+
+.shortcut-item button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+}
+
+.shortcut-item button:not(:disabled):hover {
+    color: var(--accent);
+}
+
+.shortcut-item button:last-child {
+    border-left: 1px solid var(--line);
+}
+
+.shortcut-item svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.shortcut-form {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.shortcut-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.field-name {
+    flex: 1 1 180px;
+    max-width: 260px;
+}
+
+.field-url {
+    flex: 2 1 240px;
+    max-width: 460px;
+}
+
+.shortcut-form input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: transparent;
+    font-size: 17px;
+    color: var(--text);
+}
+
+.shortcut-form input:focus {
+    outline: 2px solid var(--accent);
+}
+
+.add-button {
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+}
+
+.shortcut-form p {
+    flex: 1 0 100%;
+    min-height: 24px;
+    margin: 0;
+    font-size: 15px;
+}
+
+/* Footer */
+.footer {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 48px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--muted);
+}
+
+.footer p {
+    flex: 1 1 280px;
+    max-width: 760px;
+    margin: 0;
+    text-wrap: pretty;
+}
+
+.footer a {
+    padding: 12px 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* Mobile support */
-@media only screen and (min-width: 320px) and (max-width: 767px){
-    .app {
-        margin-top: 50px;
-        .search {
-            form {
-                margin-bottom: 0;
-                input {
-                    font-size: 1rem !important;
-                }
-            }
-        }
-        .shortcuts {
-            margin-top: 50px;
-            .btn-primary {
-                margin-top: 30px;
-            }
-        }
-        .disclaimer {
-            margin-top: 50px;
+@media only screen and (max-width: 600px) {
+    body {
+        padding-top: 40px;
+        gap: 32px;
+    }
 
-            a.disclaimer-github {
-                margin-bottom: 50px;
-            }
-        }
-        .game-pass {
-            .card {
-                margin-top: 30px;
-            }
-        }
+    main {
+        gap: 32px;
+    }
+
+    .search-box {
+        height: 76px;
+        gap: 8px;
+    }
+
+    .search-box button {
+        width: 56px;
+        height: 56px;
+    }
+
+    .search-box .ring {
+        width: 56px;
+        height: 56px;
+    }
+
+    .search-box .arrow {
+        top: 16px;
+        left: 16px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .search-box kbd {
+        display: none;
+    }
+
+    .search-box input {
+        font-size: 18px;
+    }
+
+    .search-options {
+        padding: 0;
+    }
+
+    .sources {
+        column-gap: 14px;
+    }
+
+    .sources label {
+        gap: 6px;
+        font-size: 15px;
+    }
+
+    .field-name,
+    .field-url {
+        flex-basis: 100%;
+        max-width: none;
     }
 }
 
-/* Tablet support */
-@media only screen and (min-width: 768px) and (max-width: 959px){
-    .app {
-        .shortcuts {
-            margin-top: 50px;
-            .btn-primary {
-                margin-top: 30px;
-            }
-        }
+@media (prefers-reduced-motion: reduce) {
+    .search-box .ring,
+    .search-box .arrow {
+        transition: none;
     }
 }

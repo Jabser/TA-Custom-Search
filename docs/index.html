@@ -3,19 +3,906 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
     <title>TrueAchievements Startpage</title>
 
-    <link rel="icon" href="https://www.trueachievements.com/favicon.ico"  type="image/icon">
+    <link rel="icon" href="https://www.trueachievements.com/favicon.ico" type="image/x-icon">
 
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
-
-    <script src="https://kit.fontawesome.com/141a98f763.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap">
 
     <style>
-        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap");:root {--bg: #161616;--bg-light: #292929;--green: #52b043;--white: #ffffff;--shadow: rgba(0,0,0,0.15);--grey: #999999;--red: #cf1124;}body {background-color: var(--bg);font-family: "Inter", sans-serif;}.app {margin-top: 250px;text-align: center;}.app .search .header {margin-bottom: 50px;}.app .search .header h1 {color: var(--white);}.app .search form {margin-bottom: 50px;}.app .search form .form-control {padding: 2rem 1rem;font-size: 1.5rem;background-color: var(--bg-light);color: var(--white);text-align: center;box-shadow: none;border-radius: 15px;border-color: transparent;box-shadow: 0 6px 15px 0 var(--shadow);transition: 0.5s;}.app .search form .form-control:focus {border-color: var(--green);}.app .shortcuts {margin-top: 70px;}.app .shortcuts .btn-primary {color: var(--white);background-color: var(--bg-light);box-shadow: 0 6px 15px 0 var(--shadow);border-color: transparent;padding: 2rem 1rem;transition: 0.5s;border-radius: 15px;}.app .shortcuts .btn-primary:hover {transform: translateY(-5px);border-color: var(--green);}.app .shortcuts .btn-primary:active, .app .shortcuts .btn-primary:focus {background-color: var(--bg-light);border-color: transparent;}.app .shortcuts .btn-primary:active:focus {box-shadow: none;}.app .shortcuts .btn-primary i {margin-bottom: 10px;}.app .game-pass {margin: 150px auto 0 auto;}.app .game-pass h2 {color: var(--white);margin-bottom: 25px;}.app .game-pass .card {color: var(--white);background-color: var(--bg-light);box-shadow: 0 6px 15px 0 var(--shadow);border-color: transparent;padding: 2rem;transition: 0.5s;border-radius: 15px;min-height: 350px;text-decoration: none;display: flex;align-items: end;justify-content: end;}.app .game-pass .card:hover {transform: translateY(-5px);border-color: var(--green);}.app .game-pass .card h4 {margin: 0;padding: 10px 25px;border-radius: 15px;font-size: 15px;}.app .game-pass .card.gp-coming-soon {background-image: url(img/coming-soon.jpg);background-size: cover;background-position: center;}.app .game-pass .card.gp-coming-soon h4 {background-color: var(--green);}.app .game-pass .card.gp-leaving-soon {background-image: url(img/leaving-soon.jpg);background-size: cover;background-position: center;}.app .game-pass .card.gp-leaving-soon h4 {background-color: var(--red);}.app .disclaimer {width: 80%;margin: 150px auto 0 auto;color: var(--grey);font-size: 70%;}.app .disclaimer a {color: var(--grey);text-decoration: underline;}.app .disclaimer a:hover {color: var(--green);}.app .disclaimer a.disclaimer-github {display: inline-block;margin-top: 20px;margin-bottom: 50px;color: var(--grey);transition: 0.3s;}.app .disclaimer a.disclaimer-github:hover {color: var(--white);}@media only screen and (min-width: 320px) and (max-width: 767px) {.app {margin-top: 50px;}.app .search form {margin-bottom: 0;}.app .search form input {font-size: 1rem !important;}.app .shortcuts {margin-top: 50px;}.app .shortcuts .btn-primary {margin-top: 30px;}.app .disclaimer {margin-top: 50px;}.app .disclaimer a.disclaimer-github {margin-bottom: 50px;}.app .game-pass .card {margin-top: 30px;}}@media only screen and (min-width: 768px) and (max-width: 959px) {.app .shortcuts {margin-top: 50px;}.app .shortcuts .btn-primary {margin-top: 30px;}}
+        /* Change default colors here */
+        :root {
+            --bg: #151714;
+            --bg-light: #1f221d;
+            --line: #3a3f36;
+            --line-strong: #6b7264;
+            --text: #ecefe6;
+            --muted: #a3a99a;
+            --accent: #c1f800;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: clamp(40px, 22vh, 260px) clamp(20px, 5vw, 64px) 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: "Commissioner", "Trebuchet MS", sans-serif;
+            font-size: 17px;
+            line-height: 24px;
+        }
+
+        body > * {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--accent);
+        }
+
+        button,
+        input {
+            font: inherit;
+            color: inherit;
+        }
+
+        button {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .text-button {
+            flex: none;
+            min-height: 44px;
+            color: var(--muted);
+        }
+
+        .text-button:hover {
+            color: var(--accent);
+        }
+
+        /* The ring from the TA logo: four quarters, one of them lit */
+        .ring {
+            fill: none;
+            transform: rotate(180deg);
+        }
+
+        .ring-base {
+            stroke: var(--line-strong);
+            stroke-dasharray: 84 16;
+            stroke-dashoffset: -8;
+        }
+
+        .ring-lit {
+            stroke: var(--accent);
+            stroke-dasharray: 84 316;
+            stroke-dashoffset: -8;
+        }
+
+        /* Header */
+        .header h1 {
+            margin: 0;
+            line-height: 0;
+        }
+
+        .header img {
+            width: 236px;
+            height: 48px;
+            margin-left: -6px;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+        /* Search */
+        .search {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .search-box {
+            height: 96px;
+            padding: 0 10px 0 clamp(24px, 3vw, 40px);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 2px solid var(--line);
+            border-radius: 48px;
+            background-color: var(--bg-light);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--accent);
+        }
+
+        .search-box input {
+            flex: 1 1 0;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            outline: none;
+            background: transparent;
+            font-size: clamp(20px, 2.4vw, 32px);
+            font-weight: 500;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted);
+            opacity: 1;
+        }
+
+        .search-box kbd {
+            flex: none;
+            min-width: 32px;
+            height: 32px;
+            border: 1px solid var(--line-strong);
+            border-radius: 6px;
+            font: inherit;
+            line-height: 30px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .search-box input:focus ~ kbd {
+            display: none;
+        }
+
+        .search-box button {
+            position: relative;
+            flex: none;
+            width: 72px;
+            height: 72px;
+        }
+
+        .search-box button:focus-visible {
+            border-radius: 50%;
+        }
+
+        .search-box .ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 72px;
+            height: 72px;
+            stroke-width: 5;
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .search-box .arrow {
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: var(--text);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .search-box button:hover .arrow {
+            transform: translateX(3px);
+        }
+
+        .search-options {
+            padding: 0 clamp(0px, 3vw, 42px);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px 40px;
+        }
+
+        .sources {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 28px;
+        }
+
+        .sources label {
+            position: relative;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .sources label:hover,
+        .sources input:checked ~ span {
+            color: var(--text);
+        }
+
+        .sources input:focus-visible ~ span {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 2px;
+        }
+
+        .sources .ring {
+            width: 18px;
+            height: 18px;
+            stroke-width: 13;
+        }
+
+        .sources label:nth-child(2) .ring {
+            transform: rotate(270deg);
+        }
+
+        .sources label:nth-child(3) .ring {
+            transform: rotate(360deg);
+        }
+
+        .sources input:not(:checked) ~ .ring .ring-lit {
+            stroke: var(--muted);
+        }
+
+        .recent,
+        .recent-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            column-gap: 20px;
+        }
+
+        .recent > span {
+            color: var(--muted);
+        }
+
+        .recent-list a {
+            max-width: 200px;
+            line-height: 44px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Shortcuts */
+        .shortcuts {
+            padding: 13px 0;
+            border: solid var(--line);
+            border-width: 1px 0;
+        }
+
+        .shortcuts-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .shortcut-list {
+            min-width: 0;
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: clamp(24px, 4vw, 56px);
+            overflow-wrap: anywhere;
+        }
+
+        .shortcut-list > a {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            font-size: 19px;
+            font-weight: 500;
+        }
+
+        .shortcut-list.editing {
+            gap: 12px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            align-items: center;
+            border-radius: 8px;
+            background-color: var(--bg-light);
+            font-weight: 500;
+        }
+
+        .shortcut-item button {
+            flex: none;
+            width: 44px;
+            height: 44px;
+        }
+
+        .shortcut-item button:not(:disabled):hover {
+            color: var(--accent);
+        }
+
+        .shortcut-item button:last-child {
+            border-left: 1px solid var(--line);
+        }
+
+        .shortcut-item svg {
+            width: 16px;
+            height: 16px;
+            display: block;
+            margin: auto;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .shortcut-form {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .shortcut-form label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .field-name {
+            flex: 1 1 180px;
+            max-width: 260px;
+        }
+
+        .field-url {
+            flex: 2 1 240px;
+            max-width: 460px;
+        }
+
+        .shortcut-form input {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            background: transparent;
+            font-size: 17px;
+            color: var(--text);
+        }
+
+        .shortcut-form input:focus {
+            outline: 2px solid var(--accent);
+        }
+
+        .add-button {
+            min-height: 44px;
+            padding: 0 20px;
+            border-radius: 8px;
+            background-color: var(--accent);
+            color: var(--bg);
+            font-weight: 600;
+        }
+
+        .shortcut-form p {
+            flex: 1 0 100%;
+            min-height: 24px;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px 48px;
+            font-size: 14px;
+            line-height: 20px;
+            color: var(--muted);
+        }
+
+        .footer p {
+            flex: 1 1 280px;
+            max-width: 760px;
+            margin: 0;
+            text-wrap: pretty;
+        }
+
+        .footer a {
+            padding: 12px 0;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Mobile support */
+        @media only screen and (max-width: 600px) {
+            body {
+                padding-top: 40px;
+                gap: 32px;
+            }
+
+            main {
+                gap: 32px;
+            }
+
+            .search-box {
+                height: 76px;
+                gap: 8px;
+            }
+
+            .search-box button {
+                width: 56px;
+                height: 56px;
+            }
+
+            .search-box .ring {
+                width: 56px;
+                height: 56px;
+            }
+
+            .search-box .arrow {
+                top: 16px;
+                left: 16px;
+                width: 24px;
+                height: 24px;
+            }
+
+            .search-box kbd {
+                display: none;
+            }
+
+            .search-box input {
+                font-size: 18px;
+            }
+
+            .search-options {
+                padding: 0;
+            }
+
+            .sources {
+                column-gap: 14px;
+            }
+
+            .sources label {
+                gap: 6px;
+                font-size: 15px;
+            }
+
+            .field-name,
+            .field-url {
+                flex-basis: 100%;
+                max-width: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .search-box .ring,
+            .search-box .arrow {
+                transition: none;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container"><div class="app"><div class="search"><div class="row"><div class="col-md-8 d-block mx-auto"><div class="header"><img src="img/ta-logo.svg" alt="ta logo"></div><form action="https://www.trueachievements.com/searchresults.aspx?search=" class="ta" method="get"><input type="text" name="search" placeholder="Search TrueAchievements..." autocomplete="off" class="form-control" autofocus></form></div></div></div><div class="shortcuts"><div class="row"><div class="col-lg-3 col-md-6"><a href="https://www.trueachievements.com/news" class="btn btn-primary btn-block"><i class="fas fa-newspaper fa-2x"></i><br>Latest News</a></div><div class="col-lg-3 col-md-6"><a href="https://www.trueachievements.com/news/tags/Achievement-List" class="btn btn-primary btn-block"><i class="fas fa-trophy fa-2x"></i><br>New Achievement Lists</a></div><div class="col-lg-3 col-md-6"><a href="https://www.trueachievements.com/gamingsessions.aspx" class="btn btn-primary btn-block"><i class="fas fa-user-friends fa-2x"></i><br>Gaming Sessions</a></div><div class="col-lg-3 col-md-6"><a href="https://support.xbox.com/xbox-live-status" class="btn btn-primary btn-block"><i class="fab fa-xbox fa-2x"></i><br>Xbox Live Status</a></div></div></div><div class="game-pass"><h2><i class="fab fa-xbox fa-fw"></i>Game Pass</h2><div class="row"><div class="col-md-6"><a href="https://dayone.xboxera.com/soon" class="card gp-coming-soon"><h4>Coming soon</h4></a></div><div class="col-md-6"><a href="https://dayone.xboxera.com/leaving" class="card gp-leaving-soon"><h4>Leaving soon</h4></a></div></div></div><div class="disclaimer"><p>TA Custom Search is an unofficial project, it is in no way endorsed or affiliated to the Microsoft Corporation, Xbox, Xbox LIVE, TrueAchievements and any Xbox or TrueAchievements images are registered trademarks of their respected owners.<br><br>Game Pass section powered by<a href="https://dayone.xboxera.com/">Day One by XboxEra</a></p><a href="https://github.com/Jabser/TA-Custom-Search" class="disclaimer-github"><i class="fab fa-github fa-3x"></i></a></div></div></div>
+    <header class="header">
+        <h1><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjc2IiBoZWlnaHQ9IjU2IiB2aWV3Qm94PSIwIDAgMjc2IDU2IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPjxwYXRoIGZpbGw9IiNEMUQxRDEiIGQ9Ik02NS4xIDIxLjd2MTQuOUg2MlYyMS43aC01LjZ2LTIuOEg3MXYyLjh6TTc3LjggMjYuNWMtLjYtLjQtMS4xLS41LTEuOC0uNXMtMS4zLjMtMS45IDFjLS41LjYtLjggMS40LS44IDIuM3Y3LjNoLTNWMjMuN2gzdjEuMmMuOC0uOSAyLTEuNCAzLjQtMS40IDEgMCAxLjguMiAyLjQuNWwtMS4zIDIuNXpNODkuMiAzNi42di0xLjFjLS40LjQtMSAuNy0xLjguOS0uNy4zLTEuNC40LTIuMS40LTMgMC00LjUtMS42LTQuNS00Ljh2LTguNGgzdjguMWMwIDEuNy43IDIuNSAyLjIgMi41LjcgMCAxLjMtLjIgMS45LS41LjYtLjQgMS0uOCAxLjItMS4ydi04LjloM3YxMi45aC0yLjl6TTEwNyAzMS4xaC05LjJjLjEgMSAuNCAxLjggMS4xIDIuNC43LjYgMS41LjkgMi42LjkgMS40IDAgMi40LS40IDMuMS0xLjFsMS4yIDIuM2MtMS4xLjktMi42IDEuMy00LjcgMS4zLTIgMC0zLjUtLjYtNC43LTEuNy0xLjEtMS4yLTEuNy0yLjgtMS43LTQuOHMuNi0zLjcgMS45LTQuOWMxLjMtMS4zIDIuOC0xLjkgNC41LTEuOSAxLjkgMCAzLjQuNiA0LjUgMS43czEuNyAyLjUgMS43IDQuM2MtLjEuMi0uMi43LS4zIDEuNXptLTkuMS0yLjNoNi4zYy0uMi0xLjktMS4zLTIuOC0zLjEtMi44cy0yLjguOS0zLjIgMi44eiIvPjxwYXRoIGZpbGw9IiNDMUY4MDAiIGQ9Ik0xMjAuMSAzNi42bC0xLjMtMy42aC02bC0xLjIgMy42aC0zLjVsNy0xNy45aDEuNGw3LjEgMTcuOWgtMy41em0tNC4zLTEyLjVsLTIuMSA2LjVoNC4ybC0yLjEtNi41ek0xMzUuNCAyNC43bC0xLjMgMi4zYy0uNy0uNy0xLjctMS0yLjgtMS0xLjEgMC0yIC40LTIuNyAxLjEtLjcuOC0xIDEuOC0xIDMuMSAwIDIuNyAxLjMgNC4xIDMuOSA0LjEgMS4xIDAgMi4xLS40IDMtMS4xbDEuMSAyLjRjLS45LjUtMS42LjktMi4zIDEtLjcuMS0xLjQuMi0yLjMuMi0yIDAtMy42LS42LTQuNy0xLjctMS4yLTEuMi0xLjctMi44LTEuNy00LjhzLjYtMy43IDEuOS00LjljMS4zLTEuMyAzLTEuOSA1LjItMS45IDEuMiAwIDIuNi40IDMuNyAxLjJ6TTE0Ni4yIDM2LjZ2LThjMC0uOC0uMi0xLjQtLjctMS45LS41LS41LTEuMS0uNy0yLS43LS41IDAtMSAuMS0xLjUuNC0uNS4zLS45LjYtMS4xLjl2OS4zaC0zLjFWMTguOWwzLjEtLjd2Ni4zYy44LS43IDEuOS0xLjEgMy4yLTEuMSAxLjYgMCAyLjkuNCAzLjggMS4zLjkuOSAxLjMgMi4yIDEuMyAzLjh2OGgtM3pNMTUzLjMgMzYuNlYyNi4yaC0xLjd2LTIuNWg0Ljd2MTIuOXpNMTU0LjkgMTguN2MuNSAwIC45LjIgMS4yLjUuMy4zLjUuOC41IDEuMiAwIC41LS4yLjktLjUgMS4yLS4zLjMtLjguNS0xLjIuNS0uNSAwLS45LS4yLTEuMi0uNS0uMy0uMy0uNS0uOC0uNS0xLjIgMC0uNS4yLS45LjUtMS4yLjMtLjMuNy0uNSAxLjItLjV6TTE3MS40IDMxLjFoLTkuMmMuMSAxIC40IDEuOCAxLjEgMi40LjcuNiAxLjUuOSAyLjYuOSAxLjQgMCAyLjQtLjQgMy4xLTEuMWwxLjIgMi4zYy0xLjEuOS0yLjYgMS4zLTQuNyAxLjMtMiAwLTMuNS0uNi00LjctMS43LTEuMS0xLjItMS43LTIuOC0xLjctNC44cy42LTMuNyAxLjktNC45YzEuMy0xLjMgMi44LTEuOSA0LjUtMS45IDEuOSAwIDMuNC42IDQuNSAxLjdzMS43IDIuNSAxLjcgNC4zYy0uMS4yLS4yLjctLjMgMS41em0tOS4xLTIuM2g2LjNjLS4yLTEuOS0xLjMtMi44LTMuMS0yLjhzLTIuOC45LTMuMiAyLjh6TTE3OS40IDM2LjhoLTEuMWwtNS44LTEzLjFoMy4zbDMgNy45IDMuNC03LjloMy4yek0xOTguNiAzMS4xaC05LjJjLjEgMSAuNCAxLjggMS4xIDIuNC43LjYgMS41LjkgMi42LjkgMS40IDAgMi40LS40IDMuMS0xLjFsMS4yIDIuM2MtMS4xLjktMi42IDEuMy00LjcgMS4zLTIgMC0zLjUtLjYtNC43LTEuNy0xLjEtMS4yLTEuNy0yLjgtMS43LTQuOHMuNi0zLjcgMS45LTQuOWMxLjMtMS4zIDIuOC0xLjkgNC41LTEuOSAxLjkgMCAzLjQuNiA0LjUgMS43czEuNyAyLjUgMS43IDQuM2MtLjEuMi0uMi43LS4zIDEuNXptLTkuMi0yLjNoNi4zYy0uMi0xLjktMS4zLTIuOC0zLjEtMi44LTEuNyAwLTIuNy45LTMuMiAyLjh6TTIxNi4yIDM2LjZ2LTguMWMwLTEuNy0uOC0yLjUtMi4zLTIuNS0uNCAwLS45LjEtMS4zLjQtLjQuMy0uNy42LS45Ljl2OS4zaC0zVjI4YzAtLjYtLjItMS4xLS42LTEuNS0uNC0uNC0uOS0uNi0xLjctLjYtLjQgMC0uOC4xLTEuMi40LS40LjMtLjguNi0xIC45djkuM2gtM1YyMy43aDIuMWwuNiAxLjFjLjgtLjkgMS45LTEuNCAzLjItMS40IDEuNyAwIDMgLjUgMy45IDEuNC40LS40LjktLjggMS42LTEgLjctLjMgMS4zLS40IDItLjQgMS40IDAgMi42LjQgMy40IDEuMi44LjggMS4yIDIgMS4yIDMuNHY4LjVoLTN6TTIzMy45IDMxLjFoLTkuMmMuMSAxIC40IDEuOCAxLjEgMi40LjcuNiAxLjUuOSAyLjYuOSAxLjQgMCAyLjQtLjQgMy4xLTEuMWwxLjIgMi4zYy0xLjEuOS0yLjYgMS4zLTQuNyAxLjMtMiAwLTMuNS0uNi00LjctMS43LTEuMS0xLjItMS43LTIuOC0xLjctNC44cy42LTMuNyAxLjktNC45YzEuMy0xLjMgMi44LTEuOSA0LjUtMS45IDEuOSAwIDMuNC42IDQuNSAxLjdzMS43IDIuNSAxLjcgNC4zYzAgLjItLjEuNy0uMyAxLjV6bS05LjEtMi4zaDYuM2MtLjItMS45LTEuMy0yLjgtMy4xLTIuOC0xLjcgMC0yLjguOS0zLjIgMi44ek0yNDQuOSAzNi42di03LjVjMC0xLjEtLjItMS45LS42LTIuNC0uNC0uNS0xLjEtLjgtMi4xLS44LS40IDAtLjkuMS0xLjQuNC0uNS4yLS45LjYtMS4yLjl2OS4zaC0zVjIzLjdoMi4ybC42IDEuMmMuOC0xIDItMS40IDMuNi0xLjQgMS41IDAgMi43LjUgMy42IDEuNC45LjkgMS4zIDIuMiAxLjMgMy44djcuOWgtM3pNMjUxLjYgMjYuMWgtMS41di0yLjRoMS41di0yLjZsMy0xLjF2My43aDMuNXYyLjRoLTMuNXY1LjZjMCAuOS4xIDEuNi40IDIgLjMuNC44LjYgMS41LjZzMS40LS4yIDItLjZ2Mi44Yy0uNy4yLTEuNy40LTMgLjRzLTIuMy0uNC0zLTEuMWMtLjctLjctMS0xLjgtMS0zLjF2LTYuNnpNMjYwLjEgMzUuOGwxLjEtMi40Yy45LjcgMS45IDEuMSAzIDEuMSAxLjIgMCAxLjgtLjQgMS44LTEuMyAwLS41LS4yLS45LS41LTEuMi0uNC0uMy0xLS43LTIuMS0xLjEtMi4yLS45LTMuMy0yLjItMy4zLTMuOSAwLTEuMS40LTIgMS4zLTIuNi45LS42IDEuOS0uOSAzLjMtLjkgMS4zIDAgMi42LjMgMy44LjlsLS45IDIuM2MtLjctLjYtMS42LS44LTIuNy0uOHMtMS42LjQtMS42IDEuM2MwIC4zLjIuNi41LjkuMy4zIDEuMS42IDIuMiAxLjEgMS4xLjQgMS45IDEgMi40IDEuNi41LjYuNyAxLjQuNyAyLjMgMCAxLjItLjQgMi4xLTEuMyAyLjgtLjkuNy0yLjEgMS0zLjYgMS0uOSAwLTEuNS0uMS0yLjEtLjItLjUtLjItMS4xLS41LTItLjl6Ii8+PHBhdGggZmlsbD0iI0MxRjgwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOS44IDI1LjFjMS03LjcgNy4xLTEzLjkgMTQuOC0xNVY3Yy05LjUgMS4xLTE2LjkgOC42LTE4IDE4LjFoMy4yeiIgY2xpcC1ydWxlPSJldmVub2RkIi8+PHBhdGggZmlsbD0iIzZFNkM2QyIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNDQuNCAyNS4xYy0xLTcuNy03LjEtMTMuOS0xNC44LTE1VjdjOS41IDEuMSAxNi45IDguNiAxOCAxOC4xaC0zLjJ6TTkuOCAyOS45YzEgNy43IDcuMSAxMy45IDE0LjggMTVWNDhjLTkuNS0xLjEtMTYuOS04LjYtMTgtMTguMWgzLjJ6TTQ0LjQgMjkuOWMtMSA3LjctNy4xIDEzLjktMTQuOCAxNVY0OGM5LjUtMS4xIDE2LjktOC42IDE4LTE4LjFoLTMuMnoiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPjxwYXRoIGZpbGw9IiNEMUQxRDEiIGQ9Ik0xOS44IDI0LjFoMi42Yy41IDAgLjktLjQuOS0uOXMtLjQtLjktLjktLjlIMTkuN2MtLjkgMC0xLjctLjgtMS43LTEuN3YtMS44YzAtLjUtLjQtLjktLjktLjlzLS45LjQtLjkuOXYxLjhjLjEgMS45IDEuNiAzLjUgMy42IDMuNXpNMjMuNCAzMy41aC0zLjdjLS45IDAtMS43LS44LTEuNy0xLjdWMjUuNWMwLS41LS40LS45LS45LS45cy0uOS40LS45Ljl2Ni4zYzAgMS45IDEuNiAzLjUgMy41IDMuNWgzLjZjLjUgMCAuOS0uNC45LS45LjEtLjUtLjMtLjktLjgtLjl6TTM5LjQgMzEuNmMwLS41LS40LS45LS45LS45cy0uOS40LS45Ljl2LjFjMCAuOS0uNyAxLjctMS42IDEuN2gtMy44Yy0uOS0uMS0xLjYtLjgtMS42LTEuN3YtLjRjMC0xIC44LTEuNyAxLjctMS43aDMuNmMxLjkgMCAzLjUtMS42IDMuNS0zLjV2LS4yLS4yYzAtMS45LTEuNC0zLjQtMy4zLTMuNWgtLjItLjFIMzBjLS41IDAtLjkuNC0uOS45cy40LjkuOS45SDM1LjhjLjkgMCAxLjcuOCAxLjcgMS43di4zYzAgMS0uOCAxLjctMS43IDEuN2gtMy42Yy0xLjkgMC0zLjUgMS42LTMuNSAzLjV2LjRjMCAxLjkgMS42IDMuNSAzLjUgMy41SDM2YzEuOC0uMSAzLjMtMS42IDMuMy0zLjVoLjFjMCAuMSAwIC4xIDAgMHoiLz48L3N2Zz4=" alt="TrueAchievements custom search" width="236" height="48"></h1>
+    </header>
+
+    <main>
+        <section class="search" aria-label="Search">
+            <form id="search-form" class="search-box" action="https://www.trueachievements.com/searchresults.aspx" method="get">
+                <label for="search-input" class="visually-hidden">Search TrueAchievements</label>
+                <input id="search-input" type="text" name="search" placeholder="Search TrueAchievements" autocomplete="off" autofocus>
+                <kbd title="Press / to jump to search">/</kbd>
+                <button type="submit" aria-label="Search">
+                    <svg class="ring" viewBox="0 0 72 72" aria-hidden="true">
+                        <circle class="ring-base" cx="36" cy="36" r="32" pathLength="400"/>
+                        <circle class="ring-lit" cx="36" cy="36" r="32" pathLength="400"/>
+                    </svg>
+                    <svg class="arrow" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 14h18M15 6l8 8-8 8"/></svg>
+                </button>
+            </form>
+
+            <div class="search-options">
+                <!-- Each option: value = search page, data-param = the name that page expects the search under -->
+                <div id="sources" class="sources" role="radiogroup" aria-label="Search on">
+                    <label>
+                        <input class="visually-hidden" type="radio" name="source" value="https://www.trueachievements.com/searchresults.aspx" data-param="search" checked>
+                        <svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-base" cx="36" cy="36" r="29" pathLength="400"/><circle class="ring-lit" cx="36" cy="36" r="29" pathLength="400"/></svg>
+                        <span>TrueAchievements</span>
+                    </label>
+                    <label>
+                        <input class="visually-hidden" type="radio" name="source" value="https://www.youtube.com/results" data-param="search_query">
+                        <svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-base" cx="36" cy="36" r="29" pathLength="400"/><circle class="ring-lit" cx="36" cy="36" r="29" pathLength="400"/></svg>
+                        <span>YouTube</span>
+                    </label>
+                    <label>
+                        <input class="visually-hidden" type="radio" name="source" value="https://www.xbox.com/search/results" data-param="q">
+                        <svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="ring-base" cx="36" cy="36" r="29" pathLength="400"/><circle class="ring-lit" cx="36" cy="36" r="29" pathLength="400"/></svg>
+                        <span>Xbox</span>
+                    </label>
+                </div>
+
+                <div id="recent" class="recent" hidden>
+                    <span>Recent</span>
+                    <div id="recent-list" class="recent-list"></div>
+                    <button id="recent-clear" class="text-button" type="button" aria-label="Clear recent searches">Clear</button>
+                </div>
+            </div>
+        </section>
+
+        <nav class="shortcuts" aria-label="Shortcuts">
+            <div class="shortcuts-row">
+                <!-- Default shortcuts. Visitors can change their own copy with "Edit shortcuts" -->
+                <div id="shortcut-list" class="shortcut-list">
+                    <a href="https://www.trueachievements.com/news">Latest news</a>
+                    <a href="https://www.trueachievements.com/news/tags/Achievement-List">New achievement lists</a>
+                    <a href="https://www.trueachievements.com/gamingsessions.aspx">Gaming sessions</a>
+                    <a href="https://support.xbox.com/xbox-live-status">Xbox status</a>
+                </div>
+                <button id="shortcut-toggle" class="text-button" type="button" aria-expanded="false" aria-controls="shortcut-form" hidden>Edit shortcuts</button>
+            </div>
+
+            <form id="shortcut-form" class="shortcut-form" novalidate hidden>
+                <label class="field-name">Name <input id="shortcut-name" type="text" maxlength="40" autocomplete="off"></label>
+                <label class="field-url">Web address <input id="shortcut-url" type="text" inputmode="url" autocomplete="off"></label>
+                <button class="add-button" type="submit">Add shortcut</button>
+                <button id="shortcut-reset" class="text-button" type="button">Restore defaults</button>
+                <p id="shortcut-message" role="status"></p>
+            </form>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <p>TA Custom Search is an unofficial project. It is in no way endorsed by or affiliated with Microsoft Corporation, Xbox, Xbox LIVE or TrueAchievements. Any Xbox or TrueAchievements images are registered trademarks of their respective owners.</p>
+        <a href="https://github.com/Jabser/TA-Custom-Search">Source on GitHub</a>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var MAX_RECENT = 3;
+            var RECENT_KEY = 'ta-custom-search:recent';
+            var SHORTCUTS_KEY = 'ta-custom-search:shortcuts';
+
+            function $(id) {
+                return document.getElementById(id);
+            }
+
+            // Saved in this browser only. The page still works if storage is blocked.
+            function load(key) {
+                try {
+                    var value = JSON.parse(localStorage.getItem(key));
+                    return Array.isArray(value) ? value : null;
+                } catch (error) {
+                    return null;
+                }
+            }
+
+            // Returns false if the browser refused to save
+            function save(key, value) {
+                try {
+                    if (value === null) {
+                        localStorage.removeItem(key);
+                    } else {
+                        localStorage.setItem(key, JSON.stringify(value));
+                    }
+                    return true;
+                } catch (error) {
+                    return false;
+                }
+            }
+
+            /* ---------- Search ---------- */
+
+            var form = $('search-form');
+            var input = $('search-input');
+            var sources = Array.from($('sources').querySelectorAll('input'));
+            var recent = [];
+
+            function currentSource() {
+                return sources.find(function (source) { return source.checked; }) || sources[0];
+            }
+
+            function applySource() {
+                var source = currentSource();
+                var label = 'Search ' + source.parentElement.textContent.trim();
+
+                form.action = source.value;
+                input.name = source.dataset.param;
+                input.placeholder = label;
+                form.querySelector('label').textContent = label;
+                form.querySelector('button').setAttribute('aria-label', label);
+                form.querySelector('.ring').style.transform = 'rotate(' + (180 + sources.indexOf(source) * 90) + 'deg)';
+                renderRecent();
+            }
+
+            function loadRecent() {
+                recent = (load(RECENT_KEY) || []).filter(function (term) {
+                    return typeof term === 'string' && term.trim();
+                }).slice(0, MAX_RECENT);
+            }
+
+            function addRecent(term) {
+                loadRecent();
+                recent = [term].concat(recent.filter(function (other) {
+                    return other.toLowerCase() !== term.toLowerCase();
+                })).slice(0, MAX_RECENT);
+                save(RECENT_KEY, recent);
+                renderRecent();
+            }
+
+            function renderRecent() {
+                var source = currentSource();
+
+                $('recent').hidden = recent.length === 0;
+                $('recent-list').replaceChildren.apply($('recent-list'), recent.map(function (term) {
+                    var link = document.createElement('a');
+                    link.href = source.value + '?' + source.dataset.param + '=' + encodeURIComponent(term);
+                    link.textContent = term;
+                    link.title = term;
+                    return link;
+                }));
+            }
+
+            sources.forEach(function (source) {
+                source.addEventListener('change', applySource);
+            });
+
+            // After picking a source by mouse or touch, go back to the search box.
+            // Arrow keys also "click" radio buttons, so those have to be told apart.
+            var usedPointer = false;
+            $('sources').addEventListener('pointerdown', function () { usedPointer = true; });
+            $('sources').addEventListener('click', function (event) {
+                if (usedPointer && event.target.matches('input')) {
+                    usedPointer = false;
+                    setTimeout(function () { input.focus(); });
+                }
+            });
+
+            // The sources sit outside the form, so Enter has to be passed on
+            $('sources').addEventListener('keydown', function (event) {
+                usedPointer = false;
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    form.querySelector('button').click();
+                }
+            });
+
+            form.addEventListener('submit', function (event) {
+                var term = input.value.trim();
+                if (!term) {
+                    event.preventDefault();
+                    input.focus();
+                    return;
+                }
+                addRecent(term);
+            });
+
+            $('recent-clear').addEventListener('click', function () {
+                recent = [];
+                save(RECENT_KEY, null);
+                renderRecent();
+                input.focus();
+            });
+
+            document.addEventListener('keydown', function (event) {
+                var typing = event.target.matches && event.target.matches('input:not([type="radio"]), textarea');
+                if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                    event.preventDefault();
+                    input.focus();
+                }
+            });
+
+            /* ---------- Shortcuts ---------- */
+
+            var ICONS = {
+                left: 'M10 3L5 8l5 5',
+                right: 'M6 3l5 5-5 5',
+                remove: 'M4 4l8 8M12 4l-8 8'
+            };
+
+            var list = $('shortcut-list');
+            var toggle = $('shortcut-toggle');
+            var editor = $('shortcut-form');
+            var nameInput = $('shortcut-name');
+            var urlInput = $('shortcut-url');
+            var editing = false;
+
+            // The defaults are the links written in the HTML
+            var defaults = Array.from(list.querySelectorAll('a')).map(function (link) {
+                return { name: link.textContent, url: link.href };
+            });
+            var shortcuts = defaults;
+
+            // Returns a full http(s) address, or null if the text isn't one
+            function cleanUrl(text) {
+                text = text.trim();
+                if (!text) return null;
+                var hasScheme = /^[a-z][a-z\d+.-]*:\/\//i.test(text);
+                if (!hasScheme) text = 'https://' + text;
+                try {
+                    var url = new URL(text);
+                    var isWeb = url.protocol === 'https:' || url.protocol === 'http:';
+                    // Without http(s):// a single word is probably a typo, not a device like http://nas
+                    var hasHost = hasScheme || url.hostname.includes('.') || url.hostname === 'localhost';
+                    return isWeb && hasHost && !url.username ? url.href : null;
+                } catch (error) {
+                    return null;
+                }
+            }
+
+            function loadShortcuts() {
+                var saved = load(SHORTCUTS_KEY);
+                shortcuts = saved ? saved.filter(function (item) {
+                    return item && typeof item.name === 'string' && typeof item.url === 'string' && cleanUrl(item.url);
+                }) : defaults;
+            }
+
+            function setShortcuts(next, message) {
+                shortcuts = next;
+                var saved = save(SHORTCUTS_KEY, next === defaults ? null : next);
+                $('shortcut-message').textContent = saved ? message
+                    : message + ' Your browser blocked saving, so this only lasts until you leave the page.';
+                renderShortcuts();
+            }
+
+            function iconButton(action, label, onClick) {
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.action = action;
+                button.setAttribute('aria-label', label);
+                button.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + ICONS[action] + '"/></svg>';
+                button.addEventListener('click', onClick);
+                return button;
+            }
+
+            function move(index, step) {
+                var next = shortcuts.slice();
+                var item = next.splice(index, 1)[0];
+                next.splice(index + step, 0, item);
+                setShortcuts(next, item.name + ' moved.');
+
+                // Keep keyboard focus on the shortcut that moved
+                var buttons = list.children[index + step].querySelectorAll('button');
+                var same = buttons[step < 0 ? 0 : 1];
+                (same.disabled ? buttons[step < 0 ? 1 : 0] : same).focus();
+            }
+
+            function remove(index) {
+                var item = shortcuts[index];
+                setShortcuts(shortcuts.filter(function (_, i) { return i !== index; }), item.name + ' removed.');
+
+                var neighbour = list.children[Math.min(index, shortcuts.length - 1)];
+                (neighbour ? neighbour.querySelector('[data-action="remove"]') : nameInput).focus();
+            }
+
+            function renderShortcuts() {
+                list.classList.toggle('editing', editing);
+                list.replaceChildren.apply(list, shortcuts.map(function (item, index) {
+                    if (!editing) {
+                        var link = document.createElement('a');
+                        link.href = item.url;
+                        link.textContent = item.name;
+                        return link;
+                    }
+
+                    var row = document.createElement('div');
+                    var name = document.createElement('span');
+                    var left = iconButton('left', 'Move ' + item.name + ' left', function () { move(index, -1); });
+                    var right = iconButton('right', 'Move ' + item.name + ' right', function () { move(index, 1); });
+                    row.className = 'shortcut-item';
+                    name.textContent = item.name;
+                    left.disabled = index === 0;
+                    right.disabled = index === shortcuts.length - 1;
+                    row.append(left, name, right, iconButton('remove', 'Remove ' + item.name, function () { remove(index); }));
+                    return row;
+                }));
+            }
+
+            toggle.addEventListener('click', function () {
+                editing = !editing;
+                editor.hidden = !editing;
+                toggle.textContent = editing ? 'Done' : 'Edit shortcuts';
+                toggle.setAttribute('aria-expanded', String(editing));
+                $('shortcut-message').textContent = '';
+                renderShortcuts();
+            });
+
+            editor.addEventListener('submit', function (event) {
+                event.preventDefault();
+                var name = nameInput.value.trim();
+                var url = cleanUrl(urlInput.value);
+
+                if (!name) {
+                    $('shortcut-message').textContent = 'Give the shortcut a name.';
+                    nameInput.focus();
+                } else if (!url) {
+                    $('shortcut-message').textContent = 'Enter a web address, such as trueachievements.com.';
+                    urlInput.focus();
+                } else {
+                    setShortcuts(shortcuts.concat({ name: name, url: url }), name + ' added.');
+                    nameInput.value = '';
+                    urlInput.value = '';
+                    nameInput.focus();
+                }
+            });
+
+            $('shortcut-reset').addEventListener('click', function () {
+                setShortcuts(defaults, 'Default shortcuts restored.');
+            });
+
+            /* ---------- Start ---------- */
+
+            function refresh() {
+                loadRecent();
+                loadShortcuts();
+                applySource();
+                renderShortcuts();
+            }
+
+            // Pick up changes made in another tab
+            window.addEventListener('storage', refresh);
+            // Coming back to the page: the browser can restore the chosen source, and a page
+            // it kept in memory has missed any changes made in other tabs
+            window.addEventListener('pageshow', function (event) {
+                if (event.persisted) {
+                    refresh();
+                } else {
+                    applySource();
+                }
+            });
+
+            toggle.hidden = false;
+            refresh();
+        })();
+    </script>
 </body>
 </html>
